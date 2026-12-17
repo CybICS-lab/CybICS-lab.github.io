@@ -413,7 +413,7 @@ code {
 .site-footer {
   position: relative;
   z-index: 2;
-  padding: 1rem 1.25rem 3rem;
+  padding: 1rem 1.25rem 1.5rem;
   text-align: center;
   color: var(--muted-color);
   font-size: 0.95rem;
@@ -448,8 +448,15 @@ code {
     flex: 1 1 100%;
   }
 
+  /* Wrap long commands instead of hiding them behind a sideways scroll. */
   .terminal-body {
     font-size: 0.82rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .terminal-body code {
+    white-space: pre-wrap;
   }
 }
 

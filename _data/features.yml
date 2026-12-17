@@ -23,7 +23,7 @@
 - title: Detect and Defend
   points:
     - Rule-based IDS watching the plant network
-    - Defense challenges for every attack
+    - Defense challenges paired with the attacks
     - Mapped to MITRE ATT&CK for ICS, D3FEND and NIST SP 800-82r3
 - title: Attacker and Engineer Desks
   points:
