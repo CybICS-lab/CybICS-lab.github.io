@@ -1,146 +1,30 @@
-<h1 class="title" id="getting-started">Getting Started</h1>
-
-<div class="terminal" data-aos="fade-up">
-  <div class="terminal-header">
-    <div class="terminal-buttons">
-      <span class="terminal-button"></span>
-      <span class="terminal-button"></span>
-      <span class="terminal-button"></span>
+<h2 class="section-title">Getting Started</h2>
+<div class="section-content">
+  <p class="getting-started-lead">You need Docker with Docker Compose, about 4&nbsp;GB of free RAM and 10&nbsp;GB of disk. Then:</p>
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="terminal-buttons" aria-hidden="true">
+        <span class="terminal-button"></span>
+        <span class="terminal-button"></span>
+        <span class="terminal-button"></span>
+      </div>
+      <div class="terminal-title">terminal</div>
+      <button class="copy-button" type="button" aria-label="Copy the commands">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        </svg>
+        <span class="copy-label">Copy</span>
+      </button>
     </div>
-    <div class="terminal-title">cybics@terminal</div>
-    <button class="copy-button" onclick="copyCommand()">
-      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
-        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-      </svg>
-    </button>
+<pre class="terminal-body"><code><span class="prompt" aria-hidden="true">$ </span><span class="command">git clone --recursive {{ site.repo_url }}.git</span>
+<span class="prompt" aria-hidden="true">$ </span><span class="command">cd CybICS</span>
+<span class="prompt" aria-hidden="true">$ </span><span class="command">./cybics.sh start</span></code></pre>
   </div>
-  <div class="terminal-body">
-    <div class="command-line">
-      <span class="prompt">$</span> <span class="command">git clone https://github.com/CybICS-lab/CybICS.git --recursive</span>
-    </div>
-    <div class="command-line">
-      <span class="prompt">$</span> <span class="command">cd CybICS</span>
-    </div>
-    <div class="command-line">
-      <span class="prompt">$</span> <span class="command">./cybics.sh start</span>
-    </div>
-  </div>
+  <p class="getting-started-next">
+    Open <code>http://localhost</code> for the landing page, then start with the first challenge of the learning path.
+    <code>./cybics.sh start --mode minimal</code> starts only the core plant services, for smaller machines.
+    The <a href="{{ site.repo_url }}#quick-start---virtual-testbed" target="_blank" rel="noopener">README</a>
+    covers the details and the hardware setup.
+  </p>
 </div>
-
-<style>
-.terminal {
-  background: #1e1e1e;
-  border-radius: 8px;
-  margin: 20px 0;
-  overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
-.terminal-header {
-  background: #2d2d2d;
-  padding: 8px;
-  display: flex;
-  align-items: center;
-}
-
-.terminal-buttons {
-  display: flex;
-  gap: 6px;
-  margin-right: 10px;
-}
-
-.terminal-button {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ff5f56;
-}
-
-.terminal-button:nth-child(2) {
-  background: #ffbd2e;
-}
-
-.terminal-button:nth-child(3) {
-  background: #27c93f;
-}
-
-.terminal-title {
-  color: #fff;
-  font-size: 0.9em;
-  text-align: center;
-  flex-grow: 1;
-}
-
-.copy-button {
-  background: none;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  padding: 4px;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-
-.copy-button:hover {
-  opacity: 1;
-}
-
-.terminal-body {
-  padding: 15px;
-  color: #fff;
-  font-family: 'Courier New', monospace;
-  font-size: 1em;
-  line-height: 1.5;
-}
-
-.command-line {
-  margin-bottom: 8px;
-}
-
-.prompt {
-  color: #27c93f;
-  margin-right: 8px;
-}
-
-.command {
-  color: #fff;
-}
-
-.copy-success {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #27c93f;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 4px;
-  animation: fadeOut 2s forwards;
-  animation-delay: 1s;
-}
-
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-</style>
-
-<script>
-function copyCommand() {
-  const commands = Array.from(document.getElementsByClassName('command'))
-    .map(el => el.textContent)
-    .join('\n');
-  navigator.clipboard.writeText(commands).then(() => {
-    const notification = document.createElement('div');
-    notification.className = 'copy-success';
-    notification.textContent = 'Commands copied to clipboard!';
-    document.body.appendChild(notification);
-    setTimeout(() => {
-      notification.remove();
-    }, 3000);
-  });
-}
-</script>
-
-
-

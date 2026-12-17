@@ -4,6 +4,10 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
+  # The hero and the footer show the latest CybICS release, read at build
+  # time; a weekly rebuild keeps it current without a push here.
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:

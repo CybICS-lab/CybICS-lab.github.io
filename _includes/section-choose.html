@@ -1,152 +1,35 @@
-<h2 class="section-title">Choose a Side</h2>
+<h2 class="section-title">{{ site.choose_title }}</h2>
 <div class="section-content">
   <div class="choose-side-container">
-    <div class="side-column">
-      <h2>Virtual Side</h2>
-      <div class="side-content">
-        <p>Experience the power of the virtual side:</p>
-        <ul>
-          <li>Setup in minutes</li>
-          <li>Zero cost to run</li>
-          <li>Easy setup with Docker Compose</li>
-          <li>Unified landing page interface</li>
-        </ul>
-        <div class="virtual-image">
-          <img src="{{ "/assets/img/landing.png" | prepend: site.baseurl }}" alt="CybICS Landing Page">
-        </div>
-        <a href="#getting-started" class="highlight-link">Explore Virtual Side</a>
-      </div>
-    </div>
-    <div class="side-column">
-      <h2>Hardware Side</h2>
-      <div class="side-content">
-        <p>Get hands-on with our physical implementation:</p>
-        <ul>
-          <li>For more experienced users</li>
-          <li>Physical process simulation</li>
-          <li>Hardware attack practice</li>
-          <li>About 50 Euros</li>
-        </ul>
-        <div class="hardware-image">
-          <img src="{{ "/assets/img/cybics.png" | prepend: site.baseurl }}" alt="CybICS Hardware Setup">
-        </div>
-        <a href="https://github.com/CybICS-lab/CybICS/tree/main/hardware" class="highlight-link">Explore Hardware Side</a>
-      </div>
-    </div>
+    <article class="side-column">
+      <h3>Virtual</h3>
+      <p>The whole plant in Docker Compose, ready in minutes:</p>
+      <ul>
+        <li>Free, runs on any machine with Docker and 4 GB RAM</li>
+        <li>Same process model as the board, shown as a live digital twin</li>
+        <li>One landing page for every service and the CTF</li>
+        <li>Ideal for courses and self-study</li>
+      </ul>
+      <figure class="side-image">
+        <img src="{{ "/assets/img/digital-twin.jpg" | relative_url }}" loading="lazy" width="1040" height="585"
+          alt="The virtual plant: a digital twin of the CybICS board with its LEDs and display, above live values of the tanks, the compressor and the valves">
+      </figure>
+      <a href="#getting-started" class="btn btn-primary">Start the virtual plant</a>
+    </article>
+    <article class="side-column">
+      <h3>Hardware</h3>
+      <p>A custom board where the plant is something you can see and touch:</p>
+      <ul>
+        <li>Raspberry Pi Zero 2 W with a CybICS PCB, about 50&nbsp;EUR</li>
+        <li>An STM32 runs the physical process, LEDs show its state</li>
+        <li>Attacks on UART and SWD, not only on the network</li>
+        <li>Ready-to-flash SD image, KiCad files in the repo</li>
+      </ul>
+      <figure class="side-image">
+        <img src="{{ "/assets/img/cybics-board.jpg" | relative_url }}" loading="lazy" width="1200" height="706"
+          alt="The CybICS board: a Raspberry Pi Zero 2 W on a black PCB printed with the plant diagram, status LEDs for the tanks, the compressor and the valves, and an LCD">
+      </figure>
+      <a href="{{ site.repo_url }}/tree/main/hardware" class="btn btn-primary" target="_blank" rel="noopener">Build the board</a>
+    </article>
   </div>
 </div>
-
-<style>
-.choose-side-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.side-column {
-  flex: 1;
-  min-width: 300px;
-  max-width: 500px;
-  background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgba(43, 45, 47, 1) 80%);
-  border-radius: 12px;
-  padding: 2rem;
-  border: 1px solid rgba(255, 107, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.side-column:hover {
-  border-color: rgba(255, 107, 0, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.side-column h2 {
-  color: var(--primary-color);
-  text-align: center;
-  margin-bottom: 1.5rem;
-  font-size: 1.5rem;
-}
-
-.side-content {
-  color: #b0b0b0;
-}
-
-.side-content p {
-  margin-bottom: 1rem;
-}
-
-.side-content ul {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 1.5rem;
-}
-
-.side-content ul li {
-  padding: 0.5rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.side-content ul li::before {
-  content: '>';
-  position: absolute;
-  left: 0;
-  color: var(--primary-color);
-}
-
-.virtual-image,
-.hardware-image {
-  margin: 1.5rem 0;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 107, 0, 0.2);
-}
-
-.virtual-image img,
-.hardware-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.side-column:hover .virtual-image img,
-.side-column:hover .hardware-image img {
-  transform: scale(1.02);
-}
-
-.highlight-link {
-  display: inline-block;
-  background: rgba(255, 107, 0, 0.2);
-  color: var(--primary-color);
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  text-decoration: none;
-  border: 1px solid rgba(255, 107, 0, 0.4);
-  transition: all 0.3s ease;
-  width: 100%;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.highlight-link:hover {
-  background: rgba(255, 107, 0, 0.3);
-  border-color: rgba(255, 107, 0, 0.6);
-  transform: translateY(-2px);
-}
-
-@media screen and (max-width: 768px) {
-  .choose-side-container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .side-column {
-    max-width: 100%;
-  }
-}
-</style>

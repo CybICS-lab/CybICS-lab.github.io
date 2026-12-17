@@ -1,0 +1,47 @@
+# Feature cards, in display order. Numbers here must match the CybICS repo:
+# challenges in software/landing/ctf_config.json, lessons in theory_config.json.
+- title: A Real Plant
+  points:
+    - Gas-pressure process with tanks, a compressor and valves
+    - Run by an STM32 on the board, or simulated in Docker
+    - Live 3D digital twin of the board
+- title: Industrial Protocols
+  points:
+    - OpenPLC runtime and a FUXA HMI
+    - Modbus TCP, OPC-UA and S7comm
+    - DNP3 and EtherNet/IP through OpenPLC
+- title: CTF Learning Path
+  points:
+    - 37 challenges in seven stages
+    - From plant basics through attacks to defense
+    - Easy, medium and hard, with progress tracking
+- title: Theory Path
+  points:
+    - 54 illustrated lessons with quizzes
+    - Written for students new to IT and OT
+    - A briefing for every challenge
+- title: Detect and Defend
+  points:
+    - Rule-based IDS watching the plant network
+    - Defense challenges for every attack
+    - Mapped to MITRE ATT&CK for ICS, D3FEND and NIST SP 800-82r3
+- title: Attacker and Engineer Desks
+  points:
+    - Kali Linux attack machine in the browser
+    - Engineering workstation with the OpenPLC Editor
+    - IEC 61131-3 programming over VNC
+- title: Classroom Mode
+  points:
+    - Boards join a CybICS-mgmt server over Wi-Fi
+    - Shared scoreboard for the projector
+    - The organiser manages teams and boards centrally
+- title: AI Assistant
+  points:
+    - Local LLM through Ollama, no cloud needed
+    - Answers from the CybICS training material
+    - Optional, left out in the lighter start modes
+- title: Runs Anywhere
+  points:
+    - Docker on amd64 or arm64, 4 GB RAM
+    - Ready-to-flash Raspberry Pi image
+    - Every service behind one TLS proxy

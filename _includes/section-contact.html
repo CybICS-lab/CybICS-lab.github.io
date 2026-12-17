@@ -1,24 +1,20 @@
 <h2 class="section-title">{{ site.contact_title }}</h2>
-<div class="section-content">
+<div class="section-content contact">
   {{ site.contact_description | markdownify }}
+  <p>CybICS is maintained by <a href="{{ site.maintainer_url }}" target="_blank" rel="noopener">{{ site.maintainer_name }}</a> together with its contributors.</p>
   <div class="contact-links">
-    {% if site.email %}
-    <a href="mailto:{{ site.email }}" class="contact-link">
-      <i class="fas fa-envelope"></i>
-      <span>Email</span>
+    <a class="btn btn-secondary" href="{{ site.repo_url }}/issues" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#github" | relative_url }}"></use></svg>
+      Issues
     </a>
-    {% endif %}
-    {% if site.github_username %}
-    <a href="https://github.com/CybICS-lab/CybICS" class="contact-link" target="_blank">
-      <i class="fab fa-github"></i>
-      <span>GitHub</span>
+    <a class="btn btn-secondary" href="{{ site.repo_url }}#contributing" target="_blank" rel="noopener">Contribute</a>
+    <a class="btn btn-secondary" href="{{ site.youtube_url }}" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#youtube" | relative_url }}"></use></svg>
+      YouTube
     </a>
-    {% endif %}
-    {% if site.linkedin_username %}
-    <a href="https://www.linkedin.com/in/matthias-niedermaier/" class="contact-link" target="_blank">
-      <i class="fab fa-linkedin"></i>
-      <span>LinkedIn</span>
+    <a class="btn btn-secondary" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#linkedin-in" | relative_url }}"></use></svg>
+      Maintainer on LinkedIn
     </a>
-    {% endif %}
   </div>
-</div> 
+</div>

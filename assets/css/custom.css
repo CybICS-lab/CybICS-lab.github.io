@@ -1,169 +1,453 @@
-/* Override theme colors */
+/* CybICS overrides on top of the neumorphism theme (main.min.css). */
 :root {
-  --primary-color: #FF6B00;
+  --primary-color: #ff6b00;
+  --accent-color: #ffb000;
   --bg-color: #1a1a1a;
+  --card-bg: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgba(43, 45, 47, 1) 80%);
+  --text-color: #e8e8e8;
+  --muted-color: #c4c4c4;
 }
 
-/* Enable smooth scrolling */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 1.5rem;
   background: var(--bg-color) !important;
+  overflow-y: auto !important;
 }
 
 body {
   position: relative;
   background: var(--bg-color) !important;
+  color: var(--text-color);
 }
 
-/* Text color overrides */
-a, .highlight-title, .highlight-link, 
-.timeline-wrapper .flag span:after,
-.contact-icons .social-link .social-svg,
-#skills input[type=radio]:checked + .filter-button {
-  color: var(--primary-color) !important;
-  fill: var(--primary-color) !important;
+a {
+  color: var(--primary-color);
 }
 
-/* Background color overrides - only for specific elements */
-#preloader {
-  background: var(--bg-color) !important;
+a:hover,
+a:focus-visible {
+  color: var(--accent-color);
 }
 
-#preloader .load :nth-child(2), 
-#preloader .load :last-child,
-.timeline-wrapper .hexagon, 
-.timeline-wrapper .hexagon:before, 
-.timeline-wrapper .hexagon:after {
-  background-color: var(--primary-color) !important;
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
 }
 
-.highlight-title {
-  text-shadow: 0.25rem 0.25rem 0.25rem var(--primary-color) !important;
+code {
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
 }
 
-.highlight-link {
-  box-shadow: inset 0 -0.125rem 0 var(--primary-color) !important;
-}
-
-.highlight-link:hover {
-  box-shadow: inset 0 -2rem 0 0 var(--primary-color) !important;
-}
-
-/* Make particles background fixed */
+/* Particle background stays behind everything. */
 #particles-js {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   background: transparent !important;
 }
 
-/* Ensure content is above particles */
+/* ---------- Hero ---------- */
 #landing {
   position: relative;
   z-index: 2;
-  background: transparent !important;
-}
-
-#landing .landing-title {
-  background: transparent !important;
-}
-
-#landing .landing-title h1 {
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.layout, .footer {
-  position: relative;
-  z-index: 2;
-  background: transparent !important;
-}
-
-/* Make cards less transparent */
-.card {
-  background: rgba(26, 26, 26, 0.85) !important;
-}
-
-/* Choose Side Section Styles */
-.choose-side-container {
   display: flex;
-  gap: 2rem;
-  margin-top: 2rem;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 62vh;
+  margin: 0;
+  padding: 4rem 1.25rem 2rem;
+  background: transparent !important;
 }
 
-.side-column {
-  flex: 1;
-  padding: 2rem;
-  background: rgba(26, 26, 26, 0.85) !important;
-  border-radius: 1rem;
-  transition: transform 0.3s ease;
-}
-
-.side-column:hover {
-  transform: translateY(-5px);
-}
-
-.side-column h2 {
-  color: var(--primary-color);
-  margin-bottom: 1.5rem;
-  font-size: 1.8rem;
-}
-
-.side-content {
-  color: #fff;
-}
-
-.side-content p {
-  margin-bottom: 1.5rem;
-}
-
-.side-content ul {
-  list-style-type: none;
-  padding: 0;
-  margin-bottom: 2rem;
-}
-
-.side-content ul li {
-  margin-bottom: 0.8rem;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.side-content ul li:before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--primary-color);
-}
-
-.side-content .highlight-link {
-  display: inline-block;
-  margin-top: 1rem;
-  font-size: 1.1rem;
-}
-
-.hardware-image {
-  margin: 2rem 0;
+.hero {
+  max-width: 54rem;
   text-align: center;
 }
 
-.hardware-image img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.hero-logo {
+  margin: 0 0 1.5rem;
+  line-height: 0;
 }
 
-@media (max-width: 768px) {
-  .choose-side-container {
-    flex-direction: column;
+.hero-logo img {
+  width: min(450px, 80vw);
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+.hero-lead {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hero-accent {
+  color: var(--accent-color);
+}
+
+.hero-text {
+  margin: 0 auto 2rem;
+  max-width: 40rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--muted-color);
+}
+
+.hero-actions,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted-color);
+}
+
+.hero-facts a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.4);
+}
+
+.hero-facts a:hover {
+  color: #fff;
+}
+
+.hero-facts strong {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-right: 0.25rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: #1a1a1a !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--accent-color);
+  color: #1a1a1a !important;
+}
+
+.btn-secondary {
+  background: rgba(26, 26, 26, 0.7);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  border-color: var(--primary-color);
+  color: #fff !important;
+}
+
+.btn-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+/* ---------- Layout and cards ---------- */
+.layout {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+.layout .card {
+  background: rgba(30, 30, 30, 0.92) !important;
+}
+
+.section-title {
+  margin-top: 1rem;
+  color: #fff;
+}
+
+.section-content {
+  color: var(--text-color);
+  line-height: 1.65;
+}
+
+.about p {
+  font-size: 1.1rem;
+  max-width: 60rem;
+}
+
+/* ---------- Two ways to run it ---------- */
+.choose-side-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.side-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.75rem;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 107, 0, 0.15);
+  border-radius: 12px;
+}
+
+.side-column h3 {
+  margin: 0 0 0.75rem;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.side-column ul,
+.feature-card ul {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.side-column li,
+.feature-card li {
+  position: relative;
+  margin-bottom: 0.6rem;
+  padding-left: 1.4rem;
+  color: var(--muted-color);
+}
+
+.side-column li::before,
+.feature-card li::before {
+  content: "›";
+  position: absolute;
+  left: 0.2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.side-image {
+  margin: 0 0 1.5rem;
+}
+
+.side-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep both buttons on one line, whatever the text above them needs. */
+.side-column .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---------- Features ---------- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.feature-card {
+  padding: 1.4rem 1.5rem 0.5rem;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 107, 0, 0.12);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(255, 107, 0, 0.4);
+  transform: translateY(-3px);
+}
+
+.feature-card h3 {
+  margin: 0 0 0.9rem;
+  color: var(--primary-color);
+  font-size: 1.15rem;
+}
+
+.feature-card li {
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* ---------- Getting started ---------- */
+.terminal {
+  margin: 1.25rem 0;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: #2a2a2a;
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+
+.terminal-button:nth-child(2) { background: #ffbd2e; }
+.terminal-button:nth-child(3) { background: #27c93f; }
+
+.terminal-title {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #ddd;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.terminal-body {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: transparent;
+  color: #f0f0f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.terminal-body code {
+  white-space: pre;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.terminal-body .prompt {
+  color: #27c93f;
+  user-select: none;
+}
+
+.getting-started-lead,
+.getting-started-next {
+  color: var(--muted-color);
+}
+
+/* ---------- Contact and footer ---------- */
+.contact .contact-links {
+  justify-content: flex-start;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 1rem 1.25rem 3rem;
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 0.95rem;
+  background: transparent !important;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 47.99em) {
+  .layout {
+    padding: 0.75rem !important;
   }
-  
+
+  .layout .card {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
   .side-column {
-    margin-bottom: 1rem;
+    padding: 1.25rem;
   }
-} 
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .terminal-body {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .feature-card, .timeline-content { transition: none; }
+}

@@ -1,8 +1,9 @@
 ---
 # Site settings
 title: CybICS
+tagline: Open-source ICS security training
 subtitle: Cybersecurity Testbed for Industrial Control Systems
-description: Cybersecurity Testbed for Industrial Control Systems
+description: CybICS is an open-source training platform for industrial control system security. Attack, detect and defend a gas-pressure plant with a real PLC, HMI, OPC-UA and S7comm, in Docker or on a Raspberry Pi board.
 baseurl: ""
 url: "https://cybics-lab.github.io"
 
@@ -10,20 +11,33 @@ url: "https://cybics-lab.github.io"
 remote_theme: longpdo/neumorphism@1b59a4a860c1f4e0d9cab1a73780b595ae26e866
 
 # Landing page
-username: CybICS
-typing_text: Cybersecurity Testbed for Industrial Control Systems
-email:
-github_username: CybICS-lab
-linkedin_username: matthias-niedermaier
+hero_lead: A complete industrial facility on your desk.
+hero_accent: Attack it. Detect it. Defend it.
+hero_text: Open-source ICS security training with a real PLC, HMI and industrial protocols, on a Raspberry Pi board or in Docker.
+repo_url: https://github.com/CybICS-lab/CybICS
+youtube_url: https://youtube.com/playlist?list=PLuUPms26i8WadqFC6ZMF3XUTOsXxaCu0D
+linkedin_url: https://www.linkedin.com/in/matthias-niedermaier/
+image: /assets/img/social-preview.png
+logo: /assets/favicon/apple-touch-icon.png
+lang: en_US
+maintainer_name: Matthias Niedermaier
+maintainer_url: https://github.com/mniedermaier
 
 # About section
 show_about_card: true
 about_title: About CybICS
-about_description: CybICS is a fully open-source platform for simulating cyber-physical systems, designed to study cyberattacks and countermeasures in industrial control systems (ICS). It provides a full virtual environment using Docker Compose and also supports integration with real hardware setups, enabling realistic and flexible testing scenarios for research and education.
+about_description: >-
+  CybICS recreates an industrial facility from the physical process up to the
+  operator's screen: a gas-pressure plant with tanks, a compressor and valves,
+  controlled by OpenPLC, operated through a FUXA HMI and reachable over Modbus
+  TCP, OPC-UA and S7comm. Students learn how the plant works, attack it, detect
+  the attacks and harden it, guided by a learning path that is mapped to MITRE
+  ATT&CK for ICS, D3FEND and NIST SP 800-82r3. It is built for university
+  courses, workshops and self-study, and everything is MIT licensed.
 
 # Choose section
 show_choose_card: true
-choose_title: Choose a Side
+choose_title: Two Ways to Run It
 
 # Skills section
 show_skills_card: true
@@ -38,8 +52,10 @@ show_projects_card: true
 
 # Contact section
 show_contact_card: true
-contact_title: Contact
-contact_description: Get in touch with us to learn more about CybICS and how it can help secure your infrastructure.
+contact_title: Get Involved
+contact_description: >-
+  Teaching with CybICS, found a bug or want to add a challenge? Open an issue
+  or a pull request on GitHub. Talks and walkthroughs are on YouTube.
 
 # Build settings
 markdown: kramdown

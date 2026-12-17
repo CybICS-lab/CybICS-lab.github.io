@@ -1,0 +1,66 @@
+# Development timeline, oldest first; the page shows it newest first.
+- title: Project Launch
+  date: November 2023
+  text: >-
+    Development of CybICS begins: a cybersecurity testbed for industrial
+    control systems that anyone can run and attack.
+
+- title: Release v1.0.0
+  date: October 2024
+  text: >-
+    First stable release with a complete virtual environment in Docker
+    Compose, OpenPLC, the FUXA HMI and the hardware integration.
+
+- title: Unified Landing Page
+  date: October 2025
+  text: >-
+    A single web interface becomes the entry point to every service, with
+    live statistics, network monitoring and the CTF training modules.
+
+- title: Attack & Engineering Workstations
+  date: January 2026
+  text: >-
+    Browser-based VNC access to a Kali Linux attack machine and to an
+    engineering workstation with the OpenPLC Editor for IEC 61131-3.
+
+- title: AI Assistant
+  date: January 2026
+  text: >-
+    A built-in assistant running on a local LLM (Ollama) answers ICS
+    security questions and helps with the training modules.
+
+- title: Defensive Training and Intrusion Detection
+  date: March 2026
+  text: >-
+    Defensive CTF challenges join the offensive ones, backed by an intrusion
+    detection service that raises alerts on Modbus and OPC-UA traffic.
+
+- title: Multi-Architecture Builds
+  date: March 2026
+  text: >-
+    Every container is built natively for amd64 and arm64, so the same stack
+    runs on a workstation and on a Raspberry Pi without emulation.
+
+- title: TLS by Default and a Raspberry Pi Image
+  date: August 2026
+  text: >-
+    All services are served over TLS through one proxy, and CI builds a
+    ready-to-flash Raspberry Pi image with every container preloaded.
+
+- title: Theory Path and Hardware v1.1
+  date: September 2026
+  text: >-
+    Illustrated background lessons prepare each challenge, and the board
+    moves to hardware v1.1 with KiCad 10 and a stylised 3D digital twin.
+
+- title: Workshops with CybICS-mgmt
+  date: October 2026
+  text: >-
+    Boards join a central CybICS-mgmt server over Wi-Fi, so an instructor
+    can manage a whole classroom and follow every team's CTF progress.
+
+- title: Seven-Stage Learning Path
+  date: October 2026
+  text: >-
+    Fifteen new CTF challenges arrange the training into seven stages, from
+    understanding the plant to attacking it and defending it.

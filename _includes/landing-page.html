@@ -1,56 +1,29 @@
-<div id="landing">
-  <div class="landing-title">
-    <h1>Hi, I'm
-      <span class="highlight-title">{{site.username}}</span>,
+<header id="landing">
+  <div class="hero">
+    <h1 class="hero-logo">
+      <img src="{{ "/assets/img/cybics-wordmark.png" | relative_url }}" alt="CybICS" width="450" height="94">
     </h1>
-    <h1>
-      <span id="txt-rotate" data-period="2000"
-        data-rotate='["{{site.typing_text}}", "scroll down for more."]'
-      >
-      </span>
-    </h1>
-    <div class="landing-icons">
-        <a class="social-link" aria-label="My GitHub" target="_blank" rel="noreferrer"
-          href="https://github.com/CybICS-lab/CybICS"
-        >
-          <svg viewBox="0 0 200 200" class="circle">
-            <circle cx="100" cy="100" r="80" />
-          </svg>
-          <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#github" | prepend: site.baseurl }}"></use>
-            </svg>
-          </div>
-          <span class="label">GitHub</span>
-        </a>
-
-        <a class="social-link linkedin" aria-label="My LinkedIn" target="_blank"
-          rel="noreferrer" href="https://www.linkedin.com/in/matthias-niedermaier/"
-        >
-          <svg viewBox="0 0 200 200" class="circle">
-            <circle cx="100" cy="100" r="80" />
-          </svg>
-          <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#linkedin-in" | prepend: site.baseurl }}"></use>
-            </svg>
-          </div>
-          <span class="label">LinkedIn</span>
-        </a>
-
-        <a class="social-link youtube" aria-label="Youtube" target="_blank"
-          rel="noreferrer" href="https://youtube.com/playlist?list=PLuUPms26i8WadqFC6ZMF3XUTOsXxaCu0D&si=myTQbf9J2eaB15la"
-        >
-          <svg viewBox="0 0 200 200" class="circle">
-            <circle cx="100" cy="100" r="80" />
-          </svg>
-          <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#youtube" | prepend: site.baseurl }}"></use>
-            </svg>
-          </div>
-          <span class="label">Youtube</span>
-        </a>
+    <p class="hero-lead">{{ site.hero_lead }}<br><span class="hero-accent">{{ site.hero_accent }}</span></p>
+    <p class="hero-text">{{ site.hero_text }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#getting-started">Get started</a>
+      <a class="btn btn-secondary" href="{{ site.repo_url }}" target="_blank" rel="noopener">
+        <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#github" | relative_url }}"></use></svg>
+        View on GitHub
+      </a>
+      <a class="btn btn-secondary" href="{{ site.youtube_url }}" target="_blank" rel="noopener">
+        <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#youtube" | relative_url }}"></use></svg>
+        Watch the videos
+      </a>
     </div>
+    <ul class="hero-facts" aria-label="CybICS at a glance">
+      <li><strong>37</strong> CTF challenges</li>
+      <li><strong>54</strong> theory lessons</li>
+      <li><strong>MIT</strong> licensed</li>
+      {%- assign release = site.github.latest_release %}
+      {%- if release.tag_name %}
+      <li><a href="{{ release.html_url }}" target="_blank" rel="noopener"><strong>{{ release.tag_name }}</strong> released {{ release.published_at | date: "%B %Y" }}</a></li>
+      {%- endif %}
+    </ul>
   </div>
-</div> 
+</header>
