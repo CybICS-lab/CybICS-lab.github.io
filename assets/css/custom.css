@@ -8,14 +8,20 @@
   --muted-color: #c4c4c4;
 }
 
+/* The theme locks html with overflow: hidden and height: 100% until its
+   preloader script unlocks it. This site has no preloader, so unlock here. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
   background: var(--bg-color) !important;
+  overflow-x: hidden !important;
   overflow-y: auto !important;
+  height: auto !important;
 }
 
 body {
+  height: auto !important;
+  min-height: 100%;
   position: relative;
   background: var(--bg-color) !important;
   color: var(--text-color);
