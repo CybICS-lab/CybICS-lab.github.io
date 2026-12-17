@@ -1,8 +1,17 @@
 <h2 class="section-title">{{ site.contact_title }}</h2>
 <div class="section-content contact">
   {{ site.contact_description | markdownify }}
-  <p>CybICS is maintained by <a href="{{ site.maintainer_url }}" target="_blank" rel="noopener">{{ site.maintainer_name }}</a> together with its contributors.</p>
+  <p>CybICS is maintained by <a href="{{ site.maintainer_url }}" target="_blank" rel="noopener">{{ site.maintainer_name }}</a> together with its contributors.
+  If it helps your teaching or your research, you can support its development with a coffee.</p>
   <div class="contact-links">
+    <a class="btn btn-coffee" href="{{ site.coffee_url }}" target="_blank" rel="noopener">
+      <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+        <path d="M7 2v2M11 2v2M15 2v2"></path>
+      </svg>
+      Buy me a coffee
+    </a>
     <a class="btn btn-secondary" href="{{ site.repo_url }}/issues" target="_blank" rel="noopener">
       <svg class="btn-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ "/assets/img/brands.svg#github" | relative_url }}"></use></svg>
       Issues

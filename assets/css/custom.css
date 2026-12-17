@@ -187,6 +187,21 @@ code {
   color: #fff !important;
 }
 
+.btn-coffee {
+  background: #ffdd00;
+  color: #1a1a1a !important;
+}
+
+.btn-coffee:hover,
+.btn-coffee:focus-visible {
+  background: #ffe94d;
+  color: #1a1a1a !important;
+}
+
+.btn-coffee .btn-icon {
+  fill: none;
+}
+
 .btn-icon {
   width: 1.4rem;
   height: 1.4rem;
